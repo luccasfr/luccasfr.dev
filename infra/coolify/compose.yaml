@@ -12,8 +12,10 @@ services:
     security_opt: [no-new-privileges:true]
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=8m
-    ports:
-      - "100.103.252.10:9059:8080"
+    networks:
+      jera-luccasfr-proxy:
+        aliases:
+          - jera-luccasfr-landing
     volumes:
       - /srv/luccasfr-site/shared:/srv/luccasfr-site/shared:ro
     labels:
@@ -24,3 +26,8 @@ services:
       timeout: 3s
       retries: 3
       start_period: 5s
+
+networks:
+  jera-luccasfr-proxy:
+    external: true
+    name: jera-luccasfr-proxy
