@@ -43,9 +43,10 @@ export const projects: Project[] = [
 ];
 
 export const openSource = [
-  { name: "repo-save-editor", stars: 69, url: "https://github.com/luccasfr/repo-save-editor" },
+  { name: "repo-save-editor", stars: 70, url: "https://github.com/luccasfr/repo-save-editor" },
   { name: "electron-boilerplate", stars: 13, url: "https://github.com/luccasfr/electron-boilerplate" },
   { name: "fastify-boilerplate", stars: 6, url: "https://github.com/luccasfr/fastify-boilerplate" },
+  { name: "acbrlib-forge", stars: 2, url: "https://github.com/luccasfr/acbrlib-forge" },
 ] as const;
 
 export function linkHost(href: string) {

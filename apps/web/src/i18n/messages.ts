@@ -52,7 +52,7 @@ const ptBR = {
       },
       "repo-save-editor": {
         what: "Editor web de saves do jogo R.E.P.O.",
-        relation: "Open source, 69 estrelas",
+        relation: "Open source, 70 estrelas",
       },
       "acbrlib-forge": {
         what: "Compila e testa a ACBrLib ConsoleMT para várias plataformas a partir de revisões do SVN oficial do ACBr.",
@@ -76,6 +76,7 @@ const ptBR = {
     title: "Open source",
     descriptions: {
       "repo-save-editor": "Editor de saves do R.E.P.O",
+      "acbrlib-forge": "Compila e testa a ACBrLib para Windows, Linux e macOS",
       "electron-boilerplate": "Electron com rotas por arquivo, Tailwind e shadcn/ui",
       "fastify-boilerplate": "API com Fastify, Zod e Prisma, documentada sozinha",
     },
@@ -155,7 +156,7 @@ const enUS: Messages = {
       },
       "repo-save-editor": {
         what: "Web editor for R.E.P.O game saves.",
-        relation: "Open source, 69 stars",
+        relation: "Open source, 70 stars",
       },
       "acbrlib-forge": {
         what: "Builds and tests ACBrLib ConsoleMT for multiple platforms from official ACBr SVN revisions.",
@@ -179,6 +180,7 @@ const enUS: Messages = {
     title: "Open source",
     descriptions: {
       "repo-save-editor": "Save editor for R.E.P.O",
+      "acbrlib-forge": "Builds and tests ACBrLib for Windows, Linux, and macOS",
       "electron-boilerplate": "Electron with file-based routing, Tailwind and shadcn/ui",
       "fastify-boilerplate": "API with Fastify, Zod and Prisma, self-documenting",
     },
