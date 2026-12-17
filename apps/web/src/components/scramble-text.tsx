@@ -79,7 +79,7 @@ export function ScrambleText({
       {...props}
     >
       {Array.from(text).map((char, index) => (
-        <span key={index} aria-hidden>
+        <span key={index} aria-hidden className="inline-block w-[0.6em] overflow-clip align-bottom">
           {char}
         </span>
       ))}

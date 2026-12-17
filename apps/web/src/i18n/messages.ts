@@ -1,16 +1,26 @@
 import type { Locale } from "./locale";
 
+const shared = {
+  github: "GitHub",
+  company: "JeraSoft",
+  city: "São Paulo, BR",
+  languages: ["Delphi", "PHP", "TypeScript", "Python", "Rust"],
+  portuguese: "Português (Brasil)",
+  english: "English",
+  shortcut: "Ctrl K",
+  ascii: "ASCII",
+};
+
 const ptBR = {
+  ...shared,
   meta: {
     title: "Lucas Ferreira, engenheiro full-stack",
     description:
       "Lucas Ferreira (luccasfr): engenheiro full-stack e sócio da JeraSoft. Delphi, PHP, TypeScript, Python e Rust.",
   },
   header: {
-    work: "trabalho",
-    stack: "stack",
-    contact: "contato",
-    search: "buscar",
+    skip: "Pular para o conteúdo",
+    menu: "Navegação",
     searchLabel: "Buscar no site",
     language: "Switch to English",
     languageShort: "EN",
@@ -22,18 +32,19 @@ const ptBR = {
     system: "Sistema",
   },
   hero: {
+    dotsAlt: "Retrato de Lucas Ferreira em pontos",
+    dots: "Pontos",
+    switchPortrait: "Alternar entre pontos e ASCII",
     portraitAlt: "Retrato de Lucas Ferreira desenhado em caracteres ASCII",
     role: "engenheiro full-stack",
-    city: "são paulo",
-    introBefore: "Escrevo software que precisa rodar todo dia, do Delphi ao Rust. Sou sócio da",
-    introAfter: "e construo produtos meus no tempo que sobra.",
-    work: "ver trabalho",
-    email: "e-mail",
-    github: "github",
+    introBefore: "Sou sócio da",
+    introAfter: "e escrevo software que precisa rodar todo dia, do Delphi ao Rust. No tempo livre, crio meus próprios produtos.",
+    work: "Ver projetos",
+    email: "E-mail",
   },
   work: {
-    title: "Trabalho",
-    intro: "Produto próprio e open source.",
+    title: "Projetos",
+    intro: "Produtos próprios e open source",
     projects: {
       telyo: {
         what: "Salas privadas para jogar e assistir junto, com transmissão de tela.",
@@ -48,9 +59,9 @@ const ptBR = {
         relation: "Open source, licença MIT",
       },
     },
-    code: "código no GitHub",
+    site: "Visitar site",
+    code: "Código no GitHub",
   },
-  languages: "Linguagens: Delphi, PHP, TypeScript, Python e Rust",
   stack: {
     title: "Stack",
     intro: "O que uso no dia a dia. Do legado em Delphi e Firebird ao desktop em Tauri.",
@@ -62,7 +73,7 @@ const ptBR = {
     ],
   },
   openSource: {
-    title: "Aberto",
+    title: "Open source",
     descriptions: {
       "repo-save-editor": "Editor de saves do R.E.P.O",
       "electron-boilerplate": "Electron com rotas por arquivo, Tailwind e shadcn/ui",
@@ -73,12 +84,13 @@ const ptBR = {
   contact: {
     title: "Contato",
     intro: "Produto novo, migração de legado ou integração. Escreve que eu respondo.",
-    copy: "copiar endereço",
-    copied: "e-mail copiado",
+    copy: "Copiar e-mail",
+    copied: "E-mail copiado",
+    copyError: "Não foi possível copiar. Selecione o endereço para copiar manualmente.",
   },
   footer: {
     madeWith: "feito com bun, vite, tanstack router, tailwind e shadcn/ui",
-    backToTop: "voltar ao topo",
+    backToTop: "Voltar ao topo",
   },
   palette: {
     title: "Paleta de comandos",
@@ -92,10 +104,10 @@ const ptBR = {
     theme: "Tema",
     language: "Idioma",
     sections: {
-      trabalhos: "trabalho",
-      "open-source": "aberto",
-      stack: "stack",
-      contato: "contato",
+      trabalhos: "Projetos",
+      "open-source": "Open source",
+      stack: "Stack",
+      contato: "Contato",
     },
   },
 };
@@ -103,16 +115,15 @@ const ptBR = {
 export type Messages = typeof ptBR;
 
 const enUS: Messages = {
+  ...shared,
   meta: {
     title: "Lucas Ferreira, full-stack engineer",
     description:
       "Lucas Ferreira (luccasfr): full-stack engineer and partner at JeraSoft. Delphi, PHP, TypeScript, Python and Rust.",
   },
   header: {
-    work: "work",
-    stack: "stack",
-    contact: "contact",
-    search: "search",
+    skip: "Skip to content",
+    menu: "Navigation",
     searchLabel: "Search the site",
     language: "Mudar para português",
     languageShort: "PT",
@@ -124,18 +135,19 @@ const enUS: Messages = {
     system: "System",
   },
   hero: {
+    dotsAlt: "Dot matrix portrait of Lucas Ferreira",
+    dots: "Dots",
+    switchPortrait: "Switch between dots and ASCII",
     portraitAlt: "Portrait of Lucas Ferreira drawn in ASCII characters",
     role: "full-stack engineer",
-    city: "são paulo",
-    introBefore: "I write software that has to run every day, from Delphi to Rust. I'm a partner at",
-    introAfter: "and I build my own products with the time that's left.",
-    work: "see work",
-    email: "email",
-    github: "github",
+    introBefore: "I'm a partner at",
+    introAfter: "and I write software that has to run every day, from Delphi to Rust. In my spare time, I build my own products.",
+    work: "View projects",
+    email: "Email",
   },
   work: {
-    title: "Work",
-    intro: "My own product and open source.",
+    title: "Projects",
+    intro: "Personal and open source projects",
     projects: {
       telyo: {
         what: "Private rooms to play and watch together, with screen sharing.",
@@ -150,9 +162,9 @@ const enUS: Messages = {
         relation: "Open source, MIT license",
       },
     },
-    code: "code on GitHub",
+    site: "Visit site",
+    code: "Code on GitHub",
   },
-  languages: "Languages: Delphi, PHP, TypeScript, Python and Rust",
   stack: {
     title: "Stack",
     intro: "What I use day to day. From legacy Delphi and Firebird to desktop apps in Tauri.",
@@ -164,7 +176,7 @@ const enUS: Messages = {
     ],
   },
   openSource: {
-    title: "Open",
+    title: "Open source",
     descriptions: {
       "repo-save-editor": "Save editor for R.E.P.O",
       "electron-boilerplate": "Electron with file-based routing, Tailwind and shadcn/ui",
@@ -175,12 +187,13 @@ const enUS: Messages = {
   contact: {
     title: "Contact",
     intro: "A new product, a legacy migration or an integration. Write and I'll answer.",
-    copy: "copy address",
-    copied: "email copied",
+    copy: "Copy email",
+    copied: "Email copied",
+    copyError: "Couldn’t copy. Select the address to copy it manually.",
   },
   footer: {
     madeWith: "made with bun, vite, tanstack router, tailwind and shadcn/ui",
-    backToTop: "back to top",
+    backToTop: "Back to top",
   },
   palette: {
     title: "Command palette",
@@ -194,10 +207,10 @@ const enUS: Messages = {
     theme: "Theme",
     language: "Language",
     sections: {
-      trabalhos: "work",
-      "open-source": "open",
-      stack: "stack",
-      contato: "contact",
+      trabalhos: "Projects",
+      "open-source": "Open source",
+      stack: "Stack",
+      contato: "Contact",
     },
   },
 };

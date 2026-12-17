@@ -1,5 +1,6 @@
 import { Button } from "@luccasfr/ui/components/button";
 import {
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandGroup,
@@ -9,8 +10,7 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@luccasfr/ui/components/command";
-import { Command } from "@luccasfr/ui/components/command";
-import { Kbd, KbdGroup } from "@luccasfr/ui/components/kbd";
+import { Kbd } from "@luccasfr/ui/components/kbd";
 import {
   ExternalLink,
   AtSign,
@@ -23,14 +23,12 @@ import {
   Sun,
 } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 
 import { useTheme } from "@/components/theme-provider";
 import { useMountEffect } from "@/hooks/use-mount-effect";
 import { useI18n } from "@/i18n/locale";
-import { profile, projects } from "@/lib/content";
-
-const sections = ["trabalhos", "open-source", "stack", "contato"] as const;
+import { profile, projects, sections } from "@/lib/content";
+import { copyEmail } from "@/lib/copy-email";
 
 export function CommandMenu() {
   const [open, setOpen] = useState(false);
@@ -53,7 +51,7 @@ export function CommandMenu() {
     action();
   };
 
-  const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const goTo = (id: string) => document.getElementById(id)?.scrollIntoView();
   const openUrl = (url: string) => window.open(url, "_blank", "noopener,noreferrer");
 
   return (
@@ -62,16 +60,10 @@ export function CommandMenu() {
         variant="outline"
         onClick={() => setOpen(true)}
         aria-label={t.header.searchLabel}
-        className="gap-3 border-border text-muted-foreground"
+        className="size-9 gap-3 border-transparent p-0 sm:w-auto sm:border-foreground/25 sm:px-2.5"
       >
-        <span className="flex items-center gap-2">
-          <Search />
-          <span className="hidden sm:inline">{t.header.search}</span>
-        </span>
-        <KbdGroup className="hidden sm:inline-flex">
-          <Kbd>Ctrl</Kbd>
-          <Kbd>K</Kbd>
-        </KbdGroup>
+        <Search />
+        <Kbd className="hidden bg-transparent p-0 text-current sm:inline-flex">{t.shortcut}</Kbd>
       </Button>
 
       <CommandDialog
@@ -80,9 +72,12 @@ export function CommandMenu() {
         title={t.palette.title}
         description={t.palette.description}
       >
-        <Command>
-          <CommandInput placeholder={t.palette.placeholder} />
-          <CommandList>
+        <Command
+          label={t.palette.title}
+          className="bg-background **:data-selected:bg-foreground **:data-selected:text-background **:data-selected:*:text-background!"
+        >
+          <CommandInput aria-label={t.header.searchLabel} placeholder={t.palette.placeholder} />
+          <CommandList label={t.palette.title} className="max-h-[min(50svh,24rem)]">
             <CommandEmpty>{t.palette.empty}</CommandEmpty>
             <CommandGroup heading={t.palette.goTo}>
               {sections.map((section) => (
@@ -110,16 +105,9 @@ export function CommandMenu() {
             <CommandGroup heading={t.palette.links}>
               <CommandItem onSelect={() => run(() => openUrl(profile.github))}>
                 <ExternalLink />
-                GitHub
+                {t.github}
               </CommandItem>
-              <CommandItem
-                onSelect={() =>
-                  run(() => {
-                    void navigator.clipboard.writeText(profile.email);
-                    toast.success(t.contact.copied, { description: profile.email });
-                  })
-                }
-              >
+              <CommandItem onSelect={() => run(() => void copyEmail(t.contact))}>
                 <AtSign />
                 {t.palette.copyEmail}
               </CommandItem>
@@ -143,11 +131,11 @@ export function CommandMenu() {
             <CommandGroup heading={t.palette.language}>
               <CommandItem onSelect={() => run(() => setLocale("pt-BR"))} data-checked={locale === "pt-BR"}>
                 <Languages />
-                Português (Brasil)
+                {t.portuguese}
               </CommandItem>
               <CommandItem onSelect={() => run(() => setLocale("en-US"))} data-checked={locale === "en-US"}>
                 <Languages />
-                English
+                {t.english}
               </CommandItem>
             </CommandGroup>
           </CommandList>

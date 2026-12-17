@@ -271,6 +271,25 @@ function asciiPaths(art: string, x: number, y: number, fontSize: number, fill = 
   return `<g transform="translate(${x} ${y}) scale(${fontSize / master})">${paths}</g>`;
 }
 
+// Um tom por ponto, sem passar pela grade retangular e suavizada do ASCII.
+// Zero fica reservado para o fundo, inclusive quando o tema inverte.
+async function sampleDots(gray: Gray, mask: Uint8Array, crop: Crop, size: number) {
+  const tones = await sharp(gray.data, { raw: { width: gray.width, height: gray.height, channels: 1 } })
+    .extract(crop)
+    .resize(size, size, { kernel: sharp.kernel.lanczos3 })
+    .sharpen({ sigma: 1.2, m1: 0.5, m2: 1.6 })
+    .grayscale()
+    .raw()
+    .toBuffer();
+
+  for (let i = 0; i < tones.length; i++) {
+    const x = crop.left + Math.floor(((i % size) + 0.5) * crop.width / size);
+    const y = crop.top + Math.floor((Math.floor(i / size) + 0.5) * crop.height / size);
+    tones[i] = mask[y * gray.width + x] ? 0 : Math.max(1, tones[i]!);
+  }
+  return tones;
+}
+
 /* ───────────────────────── execução ───────────────────────── */
 
 const mask = backgroundMask(await loadMaskSource());
@@ -284,6 +303,8 @@ if (process.env.DEBUG_MASK) {
 const side = Math.round(Math.min(gray.width, gray.height) * 0.825);
 const heroCrop: Crop = { left: Math.round((gray.width - side) / 2), top: 0, width: side, height: side };
 const HERO_COLS = 128;
+const DOT_SIZE = 192;
+const dots = await sampleDots(gray, mask, heroCrop, DOT_SIZE);
 const heroGrid = await sample(gray, mask, heroCrop, HERO_COLS);
 const dark = heroGrid.art;
 const light = (await sample(gray, mask, heroCrop, HERO_COLS, { invert: true, gamma: 0.95 })).art;
@@ -299,6 +320,8 @@ await writeFile(
 export const portrait = {
   cols: ${HERO_COLS},
   rows: ${heroGrid.rows},
+  dotSize: ${DOT_SIZE},
+  dots: atob("${dots.toString("base64")}"),
   /** Caracteres claros sobre fundo preto. */
   dark: ${JSON.stringify(dark)},
   /** Inversão para o tema claro (tinta preta sobre branco). */

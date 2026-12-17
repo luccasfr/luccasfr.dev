@@ -1,35 +1,30 @@
 import { Button, buttonVariants } from "@luccasfr/ui/components/button";
 import { cn } from "@luccasfr/ui/lib/utils";
 import { createFileRoute } from "@tanstack/react-router";
-import type { ReactNode } from "react";
-import { toast } from "sonner";
+import { ArrowDown, ArrowUp, ArrowUpRight, Copy, Mail, Star, Terminal } from "lucide-react";
 
-import { AsciiPortrait } from "@/components/ascii-portrait";
+import { ProjectArt } from "@/components/project-art";
+import { Portrait } from "@/components/portrait";
 import { ScrambleText } from "@/components/scramble-text";
-import { useSaoPauloClock } from "@/hooks/use-clock";
 import { useI18n } from "@/i18n/locale";
+import { copyEmail } from "@/lib/copy-email";
 import { linkHost, openSource, profile, projects, type Project } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   component: HomeComponent,
 });
 
-function copyEmail(message: string) {
-  void navigator.clipboard.writeText(profile.email);
-  toast.success(message, { description: profile.email });
-}
-
-const container = "mx-auto w-full max-w-360 px-4 sm:px-8";
+const container = "mx-auto w-full max-w-page px-5 sm:px-10 lg:px-16";
 const invertLink =
   "underline decoration-1 underline-offset-4 transition-colors hover:bg-foreground hover:text-background hover:no-underline";
 
 function HomeComponent() {
   return (
     <>
-      <main>
+      <main id="main">
         <Hero />
-        <WorkIndex />
         <Languages />
+        <WorkIndex />
         <Stack />
         <OpenSource />
         <Contact />
@@ -41,84 +36,70 @@ function HomeComponent() {
 
 /* ───────────────────────── hero ───────────────────────── */
 
-function Clock() {
-  const time = useSaoPauloClock();
-  return <span className="tabular-nums">{time}</span>;
-}
-
 function Hero() {
   const { t } = useI18n();
+  const [first, last] = profile.name.split(" ");
   return (
-    <section className={cn(container, "pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16")}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t pt-3 text-xs text-muted-foreground">
-        <p>{t.hero.role}</p>
-        <p>
-          {t.hero.city}, <Clock />
+    <section className={cn(container, "grid items-center gap-12 py-12 sm:py-16 md:grid-cols-[1.3fr_1fr] md:gap-10 lg:gap-16 lg:py-14 xl:py-16")}>
+      <div className="@container min-w-0">
+        <p className="flex items-center gap-3 text-xs font-medium tracking-widest uppercase sm:text-sm">
+          <Terminal aria-hidden className="size-5" strokeWidth={2.5} />
+          {t.hero.role}
         </p>
-      </div>
-
-      <div className="grid grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] items-end gap-x-3 gap-y-7 pt-10 sm:gap-x-8 sm:pt-14 lg:gap-x-12">
-        <div className="@container min-w-0">
-          <h1 className="font-display text-name font-black tracking-tight uppercase">
-            <ScrambleText text="Lucas" autoplay delay={150} className="block" />
-            <span className="flex items-end">
-              <ScrambleText text="Ferreira" autoplay delay={420} />
-              <span
-                aria-hidden
-                className="mb-[0.06em] ml-[0.08em] inline-block h-[0.72em] w-[0.42em] shrink-0 bg-foreground motion-safe:animate-blink"
-              />
-            </span>
-          </h1>
-        </div>
-
-        <div className="@container col-start-2 row-start-1 w-full max-w-96 justify-self-end md:row-span-2 md:self-end">
-          <AsciiPortrait label={t.hero.portraitAlt} delay={200} className="mask-b-from-74% mask-b-to-98%" />
-        </div>
-
-        <div className="col-span-full grid gap-5 md:col-span-1 md:col-start-1">
-          <p className="max-w-[52ch] text-sm/relaxed text-pretty sm:text-base/relaxed">
-            {t.hero.introBefore}{" "}
-            <a href={profile.jerasoft} target="_blank" rel="noreferrer" className={invertLink}>
-              JeraSoft
-            </a>{" "}
-            {t.hero.introAfter}
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            <a href="#trabalhos" className={buttonVariants({ size: "lg" })}>
-              {t.hero.work}
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              className={cn(buttonVariants({ size: "lg", variant: "ghost" }), "px-3 hover:bg-foreground hover:text-background")}
-            >
-              {t.hero.email}
-            </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-              className={cn(buttonVariants({ size: "lg", variant: "ghost" }), "px-3 hover:bg-foreground hover:text-background")}
-            >
-              {t.hero.github}
-            </a>
-          </div>
+        <h1 className="mt-6 font-display text-name font-black uppercase sm:mt-8">
+          <ScrambleText text={first} autoplay delay={80} className="block" />
+          <span className="flex items-center">
+            <ScrambleText text={last} autoplay delay={240} />
+            <span aria-hidden className="ml-[0.04em] h-[0.7em] w-[0.18em] shrink-0 translate-y-[0.03em] bg-foreground motion-safe:animate-blink" />
+          </span>
+        </h1>
+        <p className="mt-6 max-w-[51ch] text-sm/relaxed text-pretty text-foreground/75 sm:text-base/relaxed lg:mt-8">
+          {t.hero.introBefore}{" "}
+          <a href={profile.jerasoft} target="_blank" rel="noreferrer" className={cn(invertLink, "text-foreground")}>
+            {t.company}
+          </a>{" "}
+          {t.hero.introAfter}
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-2 @max-[305px]:gap-1 @md:gap-4 lg:mt-9">
+          <a href="#trabalhos" className={cn(buttonVariants({ size: "lg" }), "gap-3 px-3 text-xs @max-[305px]:gap-2 @max-[305px]:px-2 hover:border-foreground hover:bg-background hover:text-foreground @md:gap-5 @md:px-5 @md:text-sm")}>
+            {t.hero.work}
+            <ArrowDown className="size-4 motion-safe:transition-transform motion-safe:group-hover/button:translate-y-0.5" />
+          </a>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-foreground/35 px-3 text-xs @max-[305px]:px-2 @md:px-5 @md:text-sm")}
+          >
+            {t.github}
+            <ArrowUpRight />
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            className={cn(buttonVariants({ size: "lg", variant: "ghost" }), "px-2 text-xs hover:bg-foreground hover:text-background @md:px-3 @md:text-sm")}
+          >
+            <Mail />
+            <span className="@max-[330px]:sr-only">{t.hero.email}</span>
+          </a>
         </div>
       </div>
+      <Portrait />
     </section>
   );
 }
 
 /* ───────────────────── títulos de seção ───────────────────── */
 
-function SectionTitle({ id, title, count, children }: { id?: string; title: string; count?: string; children?: ReactNode }) {
+function SectionTitle({ id, title, count }: { id: string; title: string; count?: number }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 border-t pt-5 sm:mb-8 md:flex-row md:items-end md:justify-between">
-      <h2 id={id} className="scroll-mt-20 font-display text-section font-black uppercase">
-        <ScrambleText key={title} text={title} replayOnHover />
-        {count && <span className="ml-3 align-top font-sans text-sm font-normal text-muted-foreground">({count})</span>}
-      </h2>
-      {children && <div className="max-w-[44ch] text-xs/relaxed text-muted-foreground">{children}</div>}
-    </div>
+    <h2 id={id} className="flex items-start gap-3">
+      <ScrambleText key={title} text={title} replayOnHover className="font-display text-section font-black uppercase" />
+      {count !== undefined && (
+        <span className="text-xs font-medium text-foreground/60 tabular-nums sm:text-sm">
+          [{String(count).padStart(2, "0")}]
+        </span>
+      )}
+    </h2>
   );
 }
 
@@ -127,12 +108,12 @@ function SectionTitle({ id, title, count, children }: { id?: string; title: stri
 function WorkIndex() {
   const { t } = useI18n();
   return (
-    <section className={cn(container, "py-12 sm:py-16 lg:py-20")}>
-      <SectionTitle id="trabalhos" title={t.work.title} count={String(projects.length).padStart(2, "0")}>
-        {t.work.intro}
-      </SectionTitle>
-
-      <ol className="border-t">
+    <section className={cn(container, "py-14 sm:py-20")}>
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-3 sm:mb-10">
+        <SectionTitle id="trabalhos" title={t.work.title} count={projects.length} />
+        <p className="text-sm text-foreground/70">{t.work.intro}</p>
+      </div>
+      <ol className="divide-y border-y">
         {projects.map((project) => (
           <WorkRow key={project.id} project={project} />
         ))}
@@ -147,49 +128,50 @@ function WorkRow({ project }: { project: Project }) {
   return (
     <li
       id={project.id}
-      className="group grid scroll-mt-20 grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-b px-3 py-6 transition-colors focus-within:bg-foreground focus-within:text-background hover:bg-foreground hover:text-background sm:grid-cols-[3rem_minmax(0,1fr)_minmax(0,16rem)]"
+      className="group grid items-center gap-x-8 gap-y-4 py-7 sm:grid-cols-[1fr_2fr] sm:py-8 lg:grid-cols-[1fr_2fr_auto] lg:gap-x-12"
     >
-      <span className="text-xs text-muted-foreground tabular-nums group-hover:text-background group-focus-within:text-background">
-        {project.index}
-      </span>
-      <div className="min-w-0">
-        <h3 className="font-display text-3xl font-black uppercase sm:text-5xl">{project.name}</h3>
-        <p className="mt-2 text-xs/relaxed text-muted-foreground group-hover:text-background/75 group-focus-within:text-background/75">
-          {copy.what}
-        </p>
-        {project.links.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-            {project.links.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="underline underline-offset-4">
-                {link.kind === "site" ? linkHost(link.href) : t.work.code}
-              </a>
-            ))}
-          </div>
-        )}
+      <ProjectArt project={project} />
+      <div>
+        <p className="mb-2 text-xs text-foreground/65">{copy.relation}</p>
+        <h3 className="text-2xl font-medium tracking-tight sm:text-3xl">{project.name}</h3>
+        <p className="mt-2 max-w-[55ch] text-sm/relaxed text-pretty text-foreground/75">{copy.what}</p>
       </div>
-      <p className="col-start-2 text-xs text-muted-foreground group-hover:text-background/75 group-focus-within:text-background/75 sm:col-start-3 sm:text-right">
-        {copy.relation}
-      </p>
+      <div className="flex flex-wrap gap-2 sm:col-start-2 lg:col-auto lg:w-44 lg:flex-col lg:items-end">
+        {project.links.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${link.kind === "site" ? t.work.site : t.work.code} · ${project.name}${link.kind === "site" ? ` · ${linkHost(link.href)}` : ""}`}
+            className={cn(buttonVariants({ variant: "outline" }), "h-10 gap-3 border-foreground/30 px-4")}
+          >
+            {link.kind === "site" ? t.work.site : t.work.code}
+            <ArrowUpRight />
+          </a>
+        ))}
+      </div>
     </li>
   );
 }
 
 /* ───────────────────── faixa de linguagens ───────────────────── */
 
-const languages = ["Delphi", "PHP", "TypeScript", "Python", "Rust"];
-
 function Languages() {
   const { t } = useI18n();
-  const items = [...languages, ...languages, ...languages, ...languages];
+  const items = [...t.languages, ...t.languages, ...t.languages];
   return (
-    <div aria-label={t.languages} className="group overflow-hidden border-y py-6">
-      <div
-        aria-hidden
-        className="flex w-max gap-12 font-display text-6xl font-black uppercase motion-safe:animate-marquee group-hover:[animation-play-state:paused] sm:text-8xl"
-      >
-        {items.map((item, index) => (
-          <span key={`${item}-${index}`} className={index % 2 === 1 ? "text-transparent [-webkit-text-stroke:1px_var(--color-foreground)]" : ""}>
+    <div className="group overflow-hidden border-y py-5 sm:py-6">
+      <p className="px-5 text-center font-display text-2xl font-black uppercase motion-safe:sr-only sm:text-4xl">
+        {t.languages.join(" · ")}
+      </p>
+      <div aria-hidden className="flex w-max items-center font-display text-3xl font-black uppercase motion-safe:animate-marquee motion-reduce:hidden group-hover:[animation-play-state:paused] sm:text-4xl lg:text-5xl">
+        {[...items, ...items].map((item, index) => (
+          <span key={index} className="flex items-center gap-8 pr-8 sm:gap-14 sm:pr-14">
             {item}
+            <svg viewBox="0 0 18 18" fill="currentColor" className="size-4 text-foreground/60 sm:size-5">
+              <path d="M8 0h2v6h2V4h2V2h2v2h-2v2h-2v2h6v2h-6v2h2v2h2v2h-2v-2h-2v-2h-2v6H8v-6H6v2H4v2H2v-2h2v-2h2v-2H0V8h6V6H4V4H2V2h2v2h2v2h2z" />
+            </svg>
           </span>
         ))}
       </div>
@@ -199,51 +181,58 @@ function Languages() {
 
 /* ───────────────────────── stack ───────────────────────── */
 
+const splitSection = "grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-14";
+const sectionCopy = "mt-4 max-w-[42ch] text-sm/relaxed text-pretty text-foreground/70";
+const interactiveRow = "transition-colors hover:bg-foreground hover:text-background";
+
 function Stack() {
   const { t } = useI18n();
   return (
-    <section className={cn(container, "py-12 sm:py-16 lg:py-20")}>
-      <SectionTitle id="stack" title={t.stack.title}>
-        {t.stack.intro}
-      </SectionTitle>
-      <div className="border-t">
+    <section className={cn(container, splitSection, "pb-16 sm:pb-24")}>
+      <div>
+        <SectionTitle id="stack" title={t.stack.title} />
+        <p className={sectionCopy}>{t.stack.intro}</p>
+      </div>
+      <dl className="divide-y border-y">
         {t.stack.rows.map((row) => (
-          <div
-            key={row.area}
-            className="grid gap-1 border-b px-3 py-4 transition-colors hover:bg-foreground hover:text-background sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"
-          >
-            <span className="text-xs opacity-60">{row.area}</span>
-            <span className="text-sm">{row.items}</span>
+          <div key={row.area} className={cn(interactiveRow, "grid items-baseline gap-2 px-2 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6")}>
+            <dt className="text-xs opacity-70">{row.area}</dt>
+            <dd>{row.items}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }
 
-/* ───────────────────────── open source ───────────────────────── */
-
 function OpenSource() {
   const { t } = useI18n();
   return (
-    <section className={cn(container, "pb-12 sm:pb-16 lg:pb-20")}>
-      <SectionTitle id="open-source" title={t.openSource.title} count={String(openSource.length).padStart(2, "0")} />
-      <ul className="border-t">
+    <section className={cn(container, splitSection, "pb-16 sm:pb-24")}>
+      <div>
+        <SectionTitle id="open-source" title={t.openSource.title} count={openSource.length} />
+        <a href={profile.github} target="_blank" rel="noreferrer" className={cn(invertLink, "mt-5 inline-flex items-center gap-2 text-sm")}>
+          {t.github}
+          <ArrowUpRight className="size-4" />
+        </a>
+      </div>
+      <ul className="divide-y border-y">
         {openSource.map((repo) => (
-          <li key={repo.name} className="border-b">
+          <li key={repo.name}>
             <a
               href={repo.url}
               target="_blank"
               rel="noreferrer"
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 px-3 py-4 transition-colors hover:bg-foreground hover:text-background"
+              className={cn(interactiveRow, "flex items-center justify-between gap-3 px-2 py-5")}
             >
-              <span className="min-w-0">
-                <span className="block text-sm">{repo.name}</span>
-                <span className="mt-1 block text-xs opacity-60">{t.openSource.descriptions[repo.name]}</span>
+              <span>
+                <span className="block font-medium sm:text-base">{repo.name}</span>
+                <span className="mt-1 block text-xs/relaxed opacity-70 sm:text-sm">{t.openSource.descriptions[repo.name]}</span>
               </span>
-              <span className="text-xs tabular-nums">
+              <span className="flex items-center gap-2 text-sm tabular-nums">
+                <Star aria-hidden className="size-4" />
                 {repo.stars} <span className="sr-only">{t.openSource.stars}</span>
-                <span aria-hidden>★</span>
+                <ArrowUpRight className="ml-4 hidden size-5 sm:block" />
               </span>
             </a>
           </li>
@@ -253,44 +242,50 @@ function OpenSource() {
   );
 }
 
-/* ───────────────────────── contato ───────────────────────── */
-
 function Contact() {
   const { t } = useI18n();
   return (
-    <section className={cn(container, "pb-12 sm:pb-16 lg:pb-20")}>
-      <SectionTitle id="contato" title={t.contact.title}>
-        {t.contact.intro}
-      </SectionTitle>
+    <section className={cn(container, "@container pb-16 sm:pb-24")}>
+      <div className="border-t pt-12 sm:pt-16">
+        <SectionTitle id="contato" title={t.contact.title} />
+        <p className={cn(sectionCopy, "max-w-prose")}>{t.contact.intro}</p>
+      </div>
       <a
         href={`mailto:${profile.email}`}
-        className="block border px-4 py-8 text-xl break-all transition-colors hover:bg-foreground hover:text-background sm:px-8 sm:py-12 sm:text-4xl lg:text-5xl"
+        className={cn(interactiveRow, "my-7 flex w-fit items-center gap-2 py-1 text-[5cqw] leading-tight font-medium tracking-tight sm:my-10 sm:gap-5")}
       >
         {profile.email}
+        <ArrowUpRight strokeWidth={1.5} className="size-[1em]" />
       </a>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Button size="lg" variant="outline" onClick={() => copyEmail(t.contact.copied)}>
+      <div className="flex flex-wrap gap-2 sm:gap-4">
+        <Button size="lg" className="gap-3 px-3 text-xs hover:border-foreground sm:px-4 sm:text-sm hover:bg-background hover:text-foreground" onClick={() => copyEmail(t.contact)}>
+          <Copy />
           {t.contact.copy}
         </Button>
-        <a href={profile.github} target="_blank" rel="noreferrer" className={buttonVariants({ size: "lg", variant: "ghost" })}>
-          github.com/{profile.handle}
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noreferrer"
+          className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-foreground/35 px-3 text-xs sm:px-4 sm:text-sm")}
+        >
+          {t.github}
+          <ArrowUpRight />
         </a>
       </div>
     </section>
   );
 }
 
-/* ───────────────────────── rodapé ───────────────────────── */
-
 function Footer() {
   const { t } = useI18n();
   return (
     <footer className="border-t">
-      <div className={cn(container, "flex flex-col gap-2 py-6 text-xs text-muted-foreground sm:flex-row sm:justify-between")}>
+      <div className={cn(container, "flex flex-wrap items-center justify-between gap-4 py-7 text-xs text-foreground/70")}>
         <p>© {new Date().getFullYear()} {profile.name}</p>
-        <p>{t.footer.madeWith}</p>
-        <a href="#top" className="w-fit hover:bg-foreground hover:text-background">
+        <p className="order-last w-full lg:order-none lg:w-auto">{t.footer.madeWith}</p>
+        <a href="#top" className={cn(interactiveRow, "inline-flex items-center gap-2 py-1 text-foreground")}>
           {t.footer.backToTop}
+          <ArrowUp className="size-4" />
         </a>
       </div>
     </footer>

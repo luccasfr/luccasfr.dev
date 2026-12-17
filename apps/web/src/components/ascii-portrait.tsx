@@ -25,7 +25,7 @@ function AsciiArt({ art, delay, className }: { art: string; delay: number; class
       cancelAnimationFrame(frameRef.current);
       const lines = art.split("\n");
       const start = performance.now() + startDelay;
-      const perRow = 22;
+      const perRow = 7;
       const scramble = 260;
 
       const tick = (now: number) => {
@@ -35,7 +35,7 @@ function AsciiArt({ art, delay, className }: { art: string; delay: number; class
             const settleAt = start + row * perRow + scramble;
             if (now >= settleAt) return line;
             done = false;
-            if (now < start + row * perRow) return line.replace(/\S/g, " ");
+            if (now < start + row * perRow) return line;
             return line.replace(/\S/g, () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)] ?? "#");
           })
           .join("\n");
@@ -60,7 +60,6 @@ function AsciiArt({ art, delay, className }: { art: string; delay: number; class
     <pre
       ref={ref}
       aria-hidden
-      onPointerEnter={() => play(0)}
       className={cn("font-mono leading-none font-semibold tracking-normal select-none [font-kerning:none] [font-variant-ligatures:none]", className)}
     >
       {art}

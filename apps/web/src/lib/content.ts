@@ -1,3 +1,5 @@
+export const sections = ["trabalhos", "stack", "open-source", "contato"] as const;
+
 export const profile = {
   name: "Lucas Ferreira",
   handle: "luccasfr",

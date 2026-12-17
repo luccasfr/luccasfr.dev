@@ -1,5 +1,5 @@
 import "@fontsource-variable/geist-mono";
-import "@fontsource-variable/doto";
+import "@fontsource-variable/doto/full.css";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 import ReactDOM from "react-dom/client";
 
